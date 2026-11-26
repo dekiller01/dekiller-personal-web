@@ -235,3 +235,9 @@ button:focus-visible {
 .portfolio-subheading{font:600 20px 'Space Grotesk',sans-serif;margin:34px 0 8px}
 @media(max-width:760px){.portfolio-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.portfolio-item{padding:10px}.portfolio-thumb.video-thumb{max-height:230px}}
 @media(max-width:430px){.portfolio-gallery{grid-template-columns:1fr 1fr}.portfolio-item h3{font-size:12px}}
+
+
+/* Tarjetas de servicios que abren galerias internas */
+.service-card-link{display:block;color:inherit;cursor:pointer;text-decoration:none}
+.service-card-link:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.service-cta{display:inline-block;margin-top:10px;color:var(--cyan);font-size:11px;font-weight:700}
