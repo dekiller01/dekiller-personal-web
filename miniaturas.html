@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Galería de miniaturas y portadas diseñadas por Dekiller Studio.">
+  <meta name="author" content="Dekiller">
+  <title>Miniaturas y portadas — Dekiller</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-hero{padding-bottom:24px}
+    .page-hero h1{font:700 clamp(38px,6vw,60px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-2px;margin:0 0 14px}
+    .portfolio-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .portfolio-thumb{aspect-ratio:16/10}
+    .miniature-sheet{background-size:200% 200%}
+    .miniature-sheet.one{background-position:left top}.miniature-sheet.two{background-position:right top}
+    .miniature-sheet.three{background-position:left bottom}.miniature-sheet.four{background-position:right bottom}
+    @media(max-width:600px){.portfolio-gallery{grid-template-columns:1fr 1fr}.portfolio-item{padding:10px}}
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html#inicio" aria-label="Dekiller, inicio">
+      <span class="brand-mark">D</span><span>DEKILLER<span class="brand-dot">.</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav id="mainNav" aria-label="Navegación principal">
+      <a href="index.html#sobre-mi">Sobre mí</a><a href="index.html#proyectos">Proyectos</a>
+      <a href="index.html#intereses">Intereses</a><a href="index.html#creaciones">Creaciones</a>
+      <a href="index.html#servicios" style="color:var(--cyan)" aria-current="page">Servicios</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+  <main>
+    <section class="section page-hero">
+      <p class="eyebrow"><span class="pulse"></span> DEKILLER STUDIO · PORTAFOLIO</p>
+      <h1>Miniaturas y <span>portadas</span></h1>
+      <p class="section-intro">Cuatro diseños originales compartidos para mostrar ejemplos de composición, imágenes y tipografía.</p>
+    </section>
+    <section class="section" style="padding-top:10px">
+      <div class="portfolio-gallery" aria-label="Galería de miniaturas">
+        <article class="portfolio-item">
+          <div class="portfolio-thumb miniature-sheet one" role="img" aria-label="Portada Respuestas y preguntas con tu diosa Miku"></div>
+          <h3>Preguntas con Miku</h3>
+          <p>Portada vertical con composición de Minecraft.</p>
+        </article>
+        <article class="portfolio-item">
+          <div class="portfolio-thumb miniature-sheet two" role="img" aria-label="Portada Día 1788"></div>
+          <h3>Día 1788</h3>
+          <p>Portada vertical de estilo meme.</p>
+        </article>
+        <article class="portfolio-item">
+          <div class="portfolio-thumb miniature-sheet three" role="img" aria-label="Portada La creación del prisionero"></div>
+          <h3>La creación del prisionero</h3>
+          <p>Diseño horizontal con tipografía manuscrita.</p>
+        </article>
+        <article class="portfolio-item">
+          <div class="portfolio-thumb miniature-sheet four" role="img" aria-label="Portada Y si siempre fue así"></div>
+          <h3>¿Y si siempre fue así?</h3>
+          <p>Diseño horizontal de tono emocional.</p>
+        </article>
+      </div>
+      <div class="hero-actions" style="margin-top:28px">
+        <a class="button primary" href="index.html#servicios">← Volver a servicios</a>
+        <a class="button ghost" href="index.html#inicio">Inicio</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="index.html#inicio"><span class="brand-mark">D</span><span>DEKILLER<span class="brand-dot">.</span></span></a>
+    <p>Hecho con ideas, paciencia y un toque de azul.<span>© <span id="year"></span> Dekiller</span></p>
+    <a href="index.html#servicios" class="back-top">← Volver a servicios</a>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
