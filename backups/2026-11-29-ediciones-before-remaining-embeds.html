@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Selección de trabajos de edición de vídeo de Dekiller Studio.">
+  <meta name="author" content="Dekiller">
+  <title>Ediciones de vídeo — Dekiller</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-hero{padding-bottom:24px}
+    .page-hero h1{font:700 clamp(38px,6vw,60px)/1.05 'Space Grotesk',sans-serif;letter-spacing:-2px;margin:0 0 14px}
+    .portfolio-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .edit-card{min-height:190px;justify-content:space-between}
+    .tiktok-player-wrap{position:relative;width:100%;max-width:325px;margin:0 auto;aspect-ratio:9/16;overflow:hidden;border-radius:12px;background:#05070b}
+    .tiktok-player-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+
+    .edit-mark{height:86px;border:1px solid var(--line);border-radius:11px;display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,#16456a,#091827 70%);color:var(--cyan);font-size:27px}
+    .edit-card .button{margin-top:8px;align-self:flex-start}
+    @media(max-width:600px){.portfolio-gallery{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html#inicio" aria-label="Dekiller, inicio">
+      <span class="brand-mark">D</span><span>DEKILLER<span class="brand-dot">.</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav id="mainNav" aria-label="Navegación principal">
+      <a href="index.html#sobre-mi">Sobre mí</a><a href="index.html#proyectos">Proyectos</a>
+      <a href="index.html#intereses">Intereses</a><a href="index.html#creaciones">Creaciones</a>
+      <a href="index.html#servicios" style="color:var(--cyan)" aria-current="page">Servicios</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+  <main>
+    <section class="section page-hero">
+      <p class="eyebrow"><span class="pulse"></span> DEKILLER STUDIO · PORTAFOLIO</p>
+      <h1>Edición de <span>vídeo</span></h1>
+      <p class="section-intro">Una selección de cinco publicaciones compartidas de mi trabajo audiovisual. Abre cada publicación para ver el vídeo original en TikTok.</p>
+    </section>
+    <section class="section" style="padding-top:10px">
+      <div class="portfolio-gallery" aria-label="Trabajos de edición de vídeo">
+        <article class="portfolio-item edit-card">
+          <div class="tiktok-player-wrap">
+            <iframe src="https://www.tiktok.com/player/v1/7697091635665964309?controls=1&progress_bar=1&play_button=1&volume_control=1&fullscreen_button=1&description=1&music_info=1"
+              title="Edición 01 de @la_guarderia_de_miku" loading="lazy"
+              allow="fullscreen; encrypted-media; picture-in-picture"
+              referrerpolicy="strict-origin-when-cross-origin"></iframe>
+          </div>
+          <h3>Edición 01</h3>
+          <p>Vídeo integrado desde TikTok.</p>
+          <a class="button ghost" href="https://www.tiktok.com/@la_guarderia_de_miku/video/7697091635665964309" target="_blank" rel="noopener noreferrer">Abrir en TikTok ↗</a>
+        </article>
+        <article class="portfolio-item edit-card">
+          <div class="edit-mark" aria-hidden="true">▶</div><h3>Edición 02</h3>
+          <p>Publicación original de TikTok.</p>
+          <a class="button ghost" href="https://vt.tiktok.com/ZSshsctHy/" target="_blank" rel="noopener noreferrer">Ver vídeo ↗</a>
+        </article>
+        <article class="portfolio-item edit-card">
+          <div class="edit-mark" aria-hidden="true">▶</div><h3>Edición 03</h3>
+          <p>Publicación original de TikTok.</p>
+          <a class="button ghost" href="https://vt.tiktok.com/ZSshsT4rC/" target="_blank" rel="noopener noreferrer">Ver vídeo ↗</a>
+        </article>
+        <article class="portfolio-item edit-card">
+          <div class="edit-mark" aria-hidden="true">▶</div><h3>Edición 04</h3>
+          <p>Publicación original de TikTok.</p>
+          <a class="button ghost" href="https://vt.tiktok.com/ZSshG1aAK/" target="_blank" rel="noopener noreferrer">Ver vídeo ↗</a>
+        </article>
+        <article class="portfolio-item edit-card">
+          <div class="edit-mark" aria-hidden="true">▶</div><h3>Edición 05</h3>
+          <p>Publicación original de TikTok.</p>
+          <a class="button ghost" href="https://vt.tiktok.com/ZSshG1Xp5/" target="_blank" rel="noopener noreferrer">Ver vídeo ↗</a>
+        </article>
+      </div>
+      <div class="hero-actions" style="margin-top:28px">
+        <a class="button primary" href="index.html#servicios">← Volver a servicios</a>
+        <a class="button ghost" href="index.html#inicio">Inicio</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="index.html#inicio"><span class="brand-mark">D</span><span>DEKILLER<span class="brand-dot">.</span></span></a>
+    <p>Hecho con ideas, paciencia y un toque de azul.<span>© <span id="year"></span> Dekiller</span></p>
+    <a href="index.html#servicios" class="back-top">← Volver a servicios</a>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
