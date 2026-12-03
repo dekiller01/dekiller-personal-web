@@ -52,8 +52,13 @@
         <label>Tu nombre o alias <span class="request-hint">(opcional)</span>
           <input id="client" maxlength="60" autocomplete="nickname" placeholder="¿Cómo puedo llamarte?">
         </label>
+        <label>Adjuntar una imagen <span class="request-hint">(opcional)</span>
+          <input id="imageFile" type="file" accept="image/*">
+          <span class="request-hint">Puedes elegir una foto o imagen desde la galería de tu teléfono.</span>
+          <span class="request-hint" id="imageName">No has seleccionado ninguna imagen.</span>
+        </label>
         <label>Enlaces o referencias <span class="request-hint">(opcional)</span>
-          <input id="references" maxlength="500" type="text" placeholder="Pega aquí enlaces a ejemplos, imágenes o archivos compartidos">
+          <input id="references" maxlength="500" type="text" placeholder="También puedes pegar enlaces de referencia">
         </label>
         <label>Presupuesto aproximado <span class="request-hint">(opcional)</span>
           <input id="budget" maxlength="100" placeholder="Ej. Aún no lo tengo definido">
@@ -66,11 +71,12 @@
         <textarea id="requestText" readonly aria-label="Texto de la solicitud"></textarea>
         <div class="request-actions">
           <a class="button primary" id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp ↗</a>
+          <button class="button ghost" type="button" id="shareButton">Compartir solicitud e imagen</button>
           <button class="button ghost" type="button" id="copyButton">Copiar solicitud</button>
           <a class="button ghost" href="https://www.instagram.com/la_guarderia_de_miku/" target="_blank" rel="noopener noreferrer">Abrir Instagram ↗</a>
         </div>
         <p class="request-status" id="status" role="status" aria-live="polite"></p>
-        <p class="request-warning">Por Instagram, copia el texto y pégalo en un mensaje directo. Este formulario no almacena ni envía tus datos por sí solo; tú eliges cuándo compartir la solicitud.</p>
+        <p class="request-warning">Si tu navegador permite compartir archivos, usa «Compartir solicitud e imagen» y elige WhatsApp. Si no, abre WhatsApp y adjunta la imagen desde el clip. Para Instagram, copia el texto y adjunta la imagen en el chat. El formulario no guarda ni sube tus imágenes a ningún servidor.</p>
       </div>
     </section>
   </main>
@@ -85,6 +91,13 @@
     const textArea=document.getElementById('requestText');
     const whatsapp=document.getElementById('whatsappLink');
     const status=document.getElementById('status');
+    const imageInput=document.getElementById('imageFile');
+    let selectedImage=null;
+    imageInput.addEventListener('change',function(){
+      selectedImage=imageInput.files&&imageInput.files[0]?imageInput.files[0]:null;
+      document.getElementById('imageName').textContent=selectedImage?'Imagen seleccionada: '+selectedImage.name:'No has seleccionado ninguna imagen.';
+      if(selectedImage&&!selectedImage.type.startsWith('image/')){selectedImage=null;imageInput.value='';document.getElementById('imageName').textContent='Elige un archivo de imagen.';}
+    });
     form.addEventListener('submit',function(event){
       event.preventDefault();
       const service=document.getElementById('service').value;
@@ -99,7 +112,8 @@
         'Servicio: '+service,
         'Descripción del proyecto: '+details,
         client?'Nombre o alias: '+client:'',
-        references?'Referencias: '+references:'',
+        selectedImage?'Imagen adjunta: '+selectedImage.name+' (debes compartirla junto con el mensaje)':'',
+        references?'Enlaces de referencia: '+references:'',
         budget?'Presupuesto aproximado: '+budget:'',
         '',
         'Quedo pendiente para conversar los detalles. ¡Gracias!'
@@ -110,6 +124,20 @@
       output.hidden=false;
       status.textContent='';
       output.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    document.getElementById('shareButton').addEventListener('click',async function(){
+      if(!selectedImage){status.textContent='Primero selecciona una imagen en el formulario.';return;}
+      const shareData={title:'Solicitud para Dekiller Studio',text:textArea.value,files:[selectedImage]};
+      try{
+        if(navigator.canShare&&navigator.canShare({files:[selectedImage]})){
+          await navigator.share(shareData);
+          status.textContent='Se abrió el menú para compartir. Elige WhatsApp o la aplicación que prefieras.';
+        }else{
+          status.textContent='Tu navegador no permite adjuntar desde aquí. Abre WhatsApp y usa el clip para elegir la imagen de tu galería.';
+        }
+      }catch(error){
+        if(error.name!=='AbortError')status.textContent='No se pudo compartir automáticamente. Abre WhatsApp y adjunta la imagen con el clip.';
+      }
     });
     document.getElementById('copyButton').addEventListener('click',async function(){
       try{
