@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Dekiller Studio: edición de vídeo, miniaturas y recursos visuales para creadores de contenido.">
+  <meta name="author" content="Dekiller">
+  <meta property="og:title" content="Dekiller Studio — Creaciones digitales">
+  <meta property="og:description" content="Edición, diseño y recursos visuales para creadores de contenido.">
+  <meta property="og:type" content="website">
+  <title>Dekiller Studio — Creaciones digitales</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .studio-hero{padding-top:72px;padding-bottom:45px}
+    .studio-hero h1{font:700 clamp(42px,7vw,68px)/1.04 'Space Grotesk',sans-serif;letter-spacing:-2.5px;margin:0 0 18px}
+    .studio-hero .section-intro{max-width:650px;font-size:14px}
+    .studio-banner{margin-top:30px;padding:26px;border:1px solid #244563;border-radius:18px;background:radial-gradient(ellipse at 10% 50%,#16456a88,transparent 65%),linear-gradient(135deg,#0d2034,#081321);box-shadow:0 18px 55px #0004}
+    .studio-banner strong{color:var(--cyan)}
+    .studio-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    .studio-card{display:flex;flex-direction:column;min-height:225px}
+    .studio-card .card-icon{flex:none}
+    .studio-card p{color:#a8bdd1;font-size:13px}
+    .studio-card .card-link{margin-top:auto;padding-top:12px;color:#8bdcff;font-size:12px;font-weight:700}
+    .studio-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+    .studio-meta span{padding:6px 10px;border:1px solid #285170;border-radius:30px;background:#0d2439;color:#a9e5ff;font-size:10px}
+    .studio-process{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .process-step{padding:19px;border:1px solid var(--line);border-radius:14px;background:#091625}
+    .process-step b{display:block;color:var(--blue);font:600 20px 'Space Grotesk';margin-bottom:8px}
+    .process-step p{font-size:12px;color:#a8bdd1;margin:0}
+    .studio-contact{padding:30px;border:1px solid #285170;border-radius:18px;background:radial-gradient(ellipse at 100% 0%,#16456a88,transparent 60%),#091522}
+    .studio-contact h2{font:600 clamp(27px,4vw,38px)/1.2 'Space Grotesk',sans-serif;margin:0 0 10px}
+    .studio-contact p{max-width:620px;color:#a8bdd1;font-size:13px}
+    .studio-note{font-size:11px;color:#7894ad;margin-top:16px}
+    @media(max-width:650px){
+      .studio-grid,.studio-process{grid-template-columns:1fr}
+      .studio-hero{padding-top:52px}
+      .studio-banner,.studio-contact{padding:21px}
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html#inicio" aria-label="Dekiller, inicio">
+      <span class="brand-mark">D</span><span>DEKILLER<span class="brand-dot">.</span></span>
+    </a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mainNav">☰</button>
+    <nav id="mainNav" aria-label="Navegación principal">
+      <a href="index.html#sobre-mi">Sobre mí</a>
+      <a href="index.html#proyectos">Proyectos</a>
+      <a href="index.html#creaciones">Creaciones</a>
+      <a href="index.html#servicios" style="color:var(--cyan)" aria-current="page">Servicios</a>
+      <a href="index.html#contacto">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="section studio-hero">
+      <p class="eyebrow"><span class="pulse"></span> DEKILLER STUDIO · CREATIVIDAD DIGITAL</p>
+      <h1>Ideas que toman<br><span>forma visual.</span></h1>
+      <p class="section-intro">Un espacio creativo para trabajar contenido audiovisual y recursos gráficos destinados a canales, vídeos y redes sociales. Aquí puedes conocer mis áreas de trabajo y ver ejemplos reales.</p>
+      <div class="studio-banner">
+        <p class="eyebrow">MI ENFOQUE</p>
+        <p style="margin:0;color:#d7eaff;font-size:15px">Cada proyecto comienza con una idea. Mi objetivo es ayudarte a convertirla en contenido visual con una identidad propia, cuidando el estilo, el ritmo y los detalles.</p>
+        <div class="studio-meta"><span>Edición audiovisual</span><span>Diseño de miniaturas</span><span>Recursos para creadores</span></div>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:20px">
+      <div class="section-heading">
+        <p class="eyebrow">01 / SERVICIOS</p>
+        <h2>¿Qué puedo <span>crear?</span></h2>
+        <p class="section-intro">Estas son las áreas creativas que quiero ofrecer. Puedes revisar las muestras disponibles y consultar por una idea concreta.</p>
+      </div>
+      <div class="studio-grid">
+        <article class="project-card studio-card featured">
+          <div class="card-icon">▧</div>
+          <p class="card-kicker">AUDIOVISUAL</p>
+          <h3>Edición de vídeo</h3>
+          <p>Montajes, clips y vídeos cortos para contenido gaming y redes sociales. La selección publicada muestra algunos de mis trabajos personales.</p>
+          <a class="card-link" href="ediciones.html">Ver trabajos de edición ↗</a>
+        </article>
+        <article class="project-card studio-card">
+          <div class="card-icon">◩</div>
+          <p class="card-kicker">DISEÑO GRÁFICO</p>
+          <h3>Miniaturas para YouTube</h3>
+          <p>Portadas y composiciones visuales para vídeos y canales, especialmente contenido gaming y entretenimiento.</p>
+          <a class="card-link" href="miniaturas.html">Ver galería de miniaturas ↗</a>
+        </article>
+        <article class="project-card studio-card">
+          <div class="card-icon">✧</div>
+          <p class="card-kicker">CREACIÓN VISUAL</p>
+          <h3>Imágenes con IA</h3>
+          <p>Exploración de conceptos, estilos y recursos visuales asistidos por inteligencia artificial. El resultado y el alcance se acuerdan según cada idea.</p>
+          <span class="tag">Consultar disponibilidad</span>
+        </article>
+        <article class="project-card studio-card">
+          <div class="card-icon">♧</div>
+          <p class="card-kicker">AVATARES Y STREAMING</p>
+          <h3>Recursos PNGTuber</h3>
+          <p>Recursos gráficos para avatares y contenido de creadores. Podemos conversar sobre el estilo y los elementos que necesitas.</p>
+          <span class="tag">Consultar disponibilidad</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:15px">
+      <div class="section-heading">
+        <p class="eyebrow">02 / HERRAMIENTAS</p>
+        <h2>Mi espacio de <span>trabajo</span></h2>
+        <p class="section-intro">Estas son algunas de las herramientas que utilizo en mis procesos creativos.</p>
+      </div>
+      <div class="studio-banner">
+        <div class="studio-meta" style="margin-top:0">
+          <span>CapCut</span><span>Node Video</span><span>InShot</span><span>Canva</span>
+        </div>
+        <p class="studio-note">Las herramientas son parte del proceso; lo importante es el resultado y que se ajuste a lo que buscas.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:15px">
+      <div class="section-heading">
+        <p class="eyebrow">03 / PROCESO</p>
+        <h2>¿Cómo <span>trabajamos?</span></h2>
+      </div>
+      <div class="studio-process">
+        <article class="process-step"><b>01</b><h3>Cuéntame tu idea</h3><p>Comparte el tipo de contenido, referencias y qué necesitas conseguir.</p></article>
+        <article class="process-step"><b>02</b><h3>Definimos el trabajo</h3><p>Revisamos el alcance, los materiales disponibles, el formato y el plazo antes de comenzar.</p></article>
+        <article class="process-step"><b>03</b><h3>Revisamos el resultado</h3><p>Te muestro el avance o resultado acordado para revisar los detalles del encargo.</p></article>
+      </div>
+      <p class="studio-note">El precio, el plazo y las condiciones se conversan antes de aceptar cada encargo. No hay tarifas publicadas por el momento.</p>
+    </section>
+
+    <section class="section" style="padding-top:15px">
+      <div class="studio-contact">
+        <p class="eyebrow">04 / CONTACTO</p>
+        <h2>¿Tienes una idea <span>en mente?</span></h2>
+        <p>Escríbeme y cuéntame qué te gustaría crear. Podemos hablar sobre tu canal, el estilo que buscas y los detalles del proyecto.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="https://www.instagram.com/la_guarderia_de_miku/" target="_blank" rel="noopener noreferrer">Contactar por Instagram ↗</a>
+          <a class="button ghost" href="https://www.tiktok.com/@la_guarderia_de_miku" target="_blank" rel="noopener noreferrer">Ver TikTok ↗</a>
+          <a class="button ghost" href="index.html#servicios">Volver al portafolio</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="index.html#inicio"><span class="brand-mark">D</span><span>DEKILLER<span class="brand-dot">.</span></span></a>
+    <p>Hecho con ideas, paciencia y un toque de azul.<span>© <span id="year"></span> Dekiller</span></p>
+    <a href="#inicio" class="back-top">Volver arriba ↑</a>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
