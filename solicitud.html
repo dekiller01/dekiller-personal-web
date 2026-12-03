@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Prepara una solicitud de trabajo para Dekiller Studio.">
+  <title>Solicitar un servicio — Dekiller Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .request-wrap{max-width:820px;margin:auto;padding-top:58px;padding-bottom:70px}
+    .request-panel{padding:clamp(19px,4vw,32px);border:1px solid #244563;border-radius:18px;background:linear-gradient(145deg,#0d2034,#081321);box-shadow:0 18px 55px #0004}
+    .request-form{display:grid;gap:17px}
+    .request-form label{display:grid;gap:7px;color:#d7eaff;font-size:13px;font-weight:600}
+    .request-form input,.request-form select,.request-form textarea{width:100%;box-sizing:border-box;padding:13px 14px;border:1px solid #294963;border-radius:10px;background:#071522;color:#e8f5ff;font:inherit;font-size:14px}
+    .request-form textarea{min-height:125px;resize:vertical}
+    .request-form input:focus,.request-form select:focus,.request-form textarea:focus{outline:2px solid #39bfff;outline-offset:1px}
+    .request-hint{font-size:11px;color:#8ca8bf;font-weight:400}
+    .request-output{margin-top:24px;padding-top:22px;border-top:1px solid #244563}
+    .request-output textarea{width:100%;min-height:190px;box-sizing:border-box;padding:13px;border:1px solid #294963;border-radius:10px;background:#06111d;color:#d7eaff;font:13px/1.6 monospace}
+    .request-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:13px}
+    .request-status{min-height:20px;color:#8bdcff;font-size:12px;margin-top:10px}
+    .request-warning{font-size:11px;color:#8ca8bf;line-height:1.6;margin-top:14px}
+    @media(max-width:600px){.request-wrap{padding-top:35px}.request-actions a,.request-actions button{width:100%;text-align:center;justify-content:center}}
+  </style>
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="index.html#inicio"><span class="brand-mark">D</span><span>DEKILLER<span class="brand-dot">.</span></span></a>
+    <a class="button ghost" href="studio.html">Volver a Studio</a>
+  </header>
+  <main class="section request-wrap">
+    <p class="eyebrow"><span class="pulse"></span> DEKILLER STUDIO · SOLICITUD DE SERVICIO</p>
+    <h1>Cuéntame tu <span>proyecto.</span></h1>
+    <p class="section-intro">Completa los datos principales. Al preparar tu solicitud podrás enviarla por WhatsApp o copiarla para pegarla en un mensaje de Instagram.</p>
+    <section class="request-panel">
+      <form class="request-form" id="requestForm">
+        <label>¿Qué servicio necesitas?
+          <select id="service" required>
+            <option value="">Selecciona un servicio</option>
+            <option>Edición de vídeo</option>
+            <option>Miniatura para YouTube</option>
+            <option>Imagen creada con IA</option>
+            <option>Recursos PNGTuber</option>
+            <option>Otro / No estoy seguro</option>
+          </select>
+        </label>
+        <label>Describe lo que necesitas
+          <textarea id="details" required maxlength="1800" placeholder="Cuéntame qué quieres crear, para qué plataforma y qué resultado tienes en mente."></textarea>
+        </label>
+        <label>Tu nombre o alias <span class="request-hint">(opcional)</span>
+          <input id="client" maxlength="60" autocomplete="nickname" placeholder="¿Cómo puedo llamarte?">
+        </label>
+        <label>Enlaces o referencias <span class="request-hint">(opcional)</span>
+          <input id="references" maxlength="500" type="text" placeholder="Pega aquí enlaces a ejemplos, imágenes o archivos compartidos">
+        </label>
+        <label>Presupuesto aproximado <span class="request-hint">(opcional)</span>
+          <input id="budget" maxlength="100" placeholder="Ej. Aún no lo tengo definido">
+        </label>
+        <button class="button primary" type="submit">Preparar mi solicitud</button>
+      </form>
+      <div class="request-output" id="outputSection" hidden>
+        <h2>Tu solicitud está <span>lista.</span></h2>
+        <p class="section-intro">Revísala. Puedes abrir WhatsApp con el texto preparado o copiarlo para enviarlo por Instagram.</p>
+        <textarea id="requestText" readonly aria-label="Texto de la solicitud"></textarea>
+        <div class="request-actions">
+          <a class="button primary" id="whatsappLink" href="#" target="_blank" rel="noopener noreferrer">Enviar por WhatsApp ↗</a>
+          <button class="button ghost" type="button" id="copyButton">Copiar solicitud</button>
+          <a class="button ghost" href="https://www.instagram.com/la_guarderia_de_miku/" target="_blank" rel="noopener noreferrer">Abrir Instagram ↗</a>
+        </div>
+        <p class="request-status" id="status" role="status" aria-live="polite"></p>
+        <p class="request-warning">Por Instagram, copia el texto y pégalo en un mensaje directo. Este formulario no almacena ni envía tus datos por sí solo; tú eliges cuándo compartir la solicitud.</p>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="brand" href="index.html#inicio"><span class="brand-mark">D</span><span>DEKILLER<span class="brand-dot">.</span></span></a>
+    <p>Hecho con ideas, paciencia y un toque de azul. <span>© <span id="year"></span> Dekiller</span></p>
+    <a href="#top" class="back-top">Volver arriba ↑</a>
+  </footer>
+  <script>
+    const form=document.getElementById('requestForm');
+    const output=document.getElementById('outputSection');
+    const textArea=document.getElementById('requestText');
+    const whatsapp=document.getElementById('whatsappLink');
+    const status=document.getElementById('status');
+    form.addEventListener('submit',function(event){
+      event.preventDefault();
+      const service=document.getElementById('service').value;
+      const details=document.getElementById('details').value.trim();
+      if(!service||!details){return;}
+      const client=document.getElementById('client').value.trim();
+      const references=document.getElementById('references').value.trim();
+      const budget=document.getElementById('budget').value.trim();
+      const lines=[
+        'Hola, Dekiller. Me gustaría consultar por un servicio de Dekiller Studio.',
+        '',
+        'Servicio: '+service,
+        'Descripción del proyecto: '+details,
+        client?'Nombre o alias: '+client:'',
+        references?'Referencias: '+references:'',
+        budget?'Presupuesto aproximado: '+budget:'',
+        '',
+        'Quedo pendiente para conversar los detalles. ¡Gracias!'
+      ].filter(Boolean);
+      const message=lines.join('\n');
+      textArea.value=message;
+      whatsapp.href='https://wa.me/50558801838?text='+encodeURIComponent(message);
+      output.hidden=false;
+      status.textContent='';
+      output.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+    document.getElementById('copyButton').addEventListener('click',async function(){
+      try{
+        if(navigator.clipboard&&window.isSecureContext){await navigator.clipboard.writeText(textArea.value);}
+        else{ textArea.focus();textArea.select();const copied=document.execCommand('copy');if(!copied)throw new Error('copy');}
+        status.textContent='Solicitud copiada. Ya puedes pegarla en Instagram o donde prefieras.';
+      }catch(error){
+        textArea.focus();textArea.select();
+        status.textContent='Selecciona el texto y cópialo manualmente.';
+      }
+    });
+    const year=document.getElementById('year');if(year)year.textContent=new Date().getFullYear();
+  </script>
+</body>
+</html>
